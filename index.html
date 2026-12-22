@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Greetings — Personalised Card Generator</title>
+  <meta name="description" content="Create a personalised Christmas card in English: add To and From names, choose a greeting, and download it as a 1080 × 1350 PNG image.">
+  <meta name="theme-color" content="#0b1a36">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c2c21'/%3E%3Cpath d='M50 12l9 29 29 9-29 9-9 29-9-29-29-9 29-9z' fill='%23e6c877'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="page-snow" class="page-snow" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="site-header">
+      <p class="site-credit">Created by Xiaomi MiMo V2.6</p>
+      <h1 class="site-title">Christmas Greetings</h1>
+      <p class="site-subtitle">Create a personalised card in English and download it as an image to share.</p>
+    </header>
+
+    <main class="layout" id="layout">
+      <section id="form-panel" class="panel form-panel" aria-labelledby="form-heading" hidden>
+        <h2 id="form-heading" class="panel-title">Personalise your card</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="to-name">To</label>
+            <input id="to-name" name="to" type="text" maxlength="24" value="Sarah" autocomplete="off" placeholder="Recipient&rsquo;s name" aria-describedby="to-hint">
+            <p id="to-hint" class="hint">Shown top-left on the card (max 24 characters).</p>
+          </div>
+          <div class="field">
+            <label for="from-name">From</label>
+            <input id="from-name" name="from" type="text" maxlength="24" value="Alex" autocomplete="off" placeholder="Your name" aria-describedby="from-hint">
+            <p id="from-hint" class="hint">Shown bottom-right on the card (max 24 characters).</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="greeting">Greeting</label>
+          <div class="select-wrap">
+            <select id="greeting" name="greeting"></select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="download" type="button" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Download PNG
+          </button>
+
+          <button id="snow-toggle" type="button" class="toggle" aria-pressed="true">
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">Snow animation</span>
+          </button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="preview-panel" aria-label="Card preview">
+        <button id="toggle-form" type="button" class="btn-toggle" aria-expanded="false" aria-controls="form-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="toggle-form-label">Personalise your card</span>
+        </button>
+
+        <div class="canvas-frame">
+          <canvas id="card" width="1080" height="1350" role="img" aria-label="Preview of your personalised Christmas card">
+            Your browser does not support the canvas element, so the card preview cannot be shown.
+          </canvas>
+        </div>
+        <p class="preview-caption">Output image: <strong>1080 &times; 1350</strong> PNG</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made with a little holiday cheer &middot; Merry Christmas and a Happy New Year!</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
